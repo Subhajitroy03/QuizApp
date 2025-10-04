@@ -5,7 +5,7 @@
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    tools:context=".ui.resultactivity"
+    tools:context=".ui.ResultActivity"
     android:background="@drawable/bg"
     android:orientation="vertical">
 
@@ -15,7 +15,7 @@
         android:layout_height="wrap_content"
         android:orientation="vertical"
         android:text="@string/congratulations"
-        android:layout_margin="20sp"
+        android:layout_marginTop="50sp"
         android:textSize="40sp"
         android:textStyle="bold"
         android:gravity="center"

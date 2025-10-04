@@ -78,36 +78,33 @@ class QuestionsActivity : AppCompatActivity(), View.OnClickListener {
     }
 
     private fun setQuestions() {
-        if (currentPosition < questionsList.size) {
-            buttonCheck.text = "CHECK"
-            resetOptions()
-            currentQuestion = questionsList[currentPosition - 1]
-
-            // Set question data
-            pokemonimage.setImageResource(currentQuestion.image)
-            progressbar.progress = currentPosition
-            textProgress.text = "$currentPosition/${progressbar.max}"
-            textQuestion.text = currentQuestion.question
-            textOptionOne.text = currentQuestion.optionOne
-            textOptionTwo.text = currentQuestion.optionTwo
-            textOptionThree.text = currentQuestion.optionThree
-            textOptionFour.text = currentQuestion.optionFour
-
-            // Reset states
-            answered = false
-            selectedAnswer = 0
-
-        } else {
-            buttonCheck.text = "FINISH"
-
-            // Move to result screen
+        if (currentPosition > questionsList.size) {
             val intent = Intent(this, ResultActivity::class.java)
             intent.putExtra(Constants.USER_NAME, name)
             intent.putExtra(Constants.CORRECT_ANSWERS, score)
             intent.putExtra(Constants.TOTAL_QUESTIONS, questionsList.size)
             startActivity(intent)
             finish()
+            return
         }
+        buttonCheck.text = "CHECK"
+        resetOptions()
+        currentQuestion = questionsList[currentPosition - 1]
+
+        // Set question data
+        pokemonimage.setImageResource(currentQuestion.image)
+        progressbar.progress = currentPosition
+        textProgress.text = "$currentPosition/${progressbar.max}"
+        textQuestion.text = currentQuestion.question
+        textOptionOne.text = currentQuestion.optionOne
+        textOptionTwo.text = currentQuestion.optionTwo
+        textOptionThree.text = currentQuestion.optionThree
+        textOptionFour.text = currentQuestion.optionFour
+
+        // Reset states
+        answered = false
+        selectedAnswer = 0
+
     }
 
     private fun resetOptions() {
@@ -176,7 +173,12 @@ class QuestionsActivity : AppCompatActivity(), View.OnClickListener {
             // Show correct answer
             showSolution()
         }
-        buttonCheck.text = "NEXT"
+        if (currentPosition == questionsList.size){
+            buttonCheck.text = "FINISH"
+        }else{
+            buttonCheck.text = "NEXT"
+        }
+
     }
 
     private fun showSolution() {

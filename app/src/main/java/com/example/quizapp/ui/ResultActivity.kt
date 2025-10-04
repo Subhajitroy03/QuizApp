@@ -30,7 +30,7 @@ class ResultActivity : AppCompatActivity() {
         correctAnswers=intent.getIntExtra(Constants.CORRECT_ANSWERS,0)
 
         totalQuestions=intent.getIntExtra(Constants.TOTAL_QUESTIONS,0)
-        username.text=name
+        username.text="Hey! $name"
         score.text="$correctAnswers/$totalQuestions"
 
         finishButton.setOnClickListener {
