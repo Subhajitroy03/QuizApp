@@ -1,0 +1,12 @@
+<resources>
+    <string name="app_name">quizapp</string>
+    <string name="quiz_app">Quiz App</string>
+    <string name="welcome">Welcome</string>
+    <string name="nameinp">Please enter your name:</string>
+    <string name="hint">Enter your name here....</string>
+    <string name="start">Start</string>
+    <string name="name">Name:</string>
+    <string name="pokemon_photo">Pokemon Photo</string>
+    <string name="check">Check</string>
+    <string name="congratulations">Congratulations!!</string>
+</resources>
